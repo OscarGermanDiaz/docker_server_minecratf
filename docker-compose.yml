@@ -1,0 +1,44 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft
+    restart: unless-stopped
+
+    ports:
+      - "25565:25565"
+
+    # configuracion sin mods
+    environment:
+      EULA: "TRUE"
+
+      # PARA VERSION ESPECIFICA SOLO ASIGNAS LA VERSION
+      # VERSION: "1.21.8"
+      VERSION: "LATEST"
+
+      # Memoria
+      MEMORY: "4G"
+
+      # Tipo de servidor
+      # para mods SOLO CAMBIAS A PAPER, FABRIC, FORGE, 
+      TYPE: "VANILLA"
+
+      # Nombre del servidor
+      MOTD: "Servidor de German"
+
+      # Jugadores máximos
+      MAX_PLAYERS: 10
+
+      # Dificultad
+      DIFFICULTY: normal
+
+      # Modo de juego
+      MODE: survival
+
+      # Distancia de visión
+      VIEW_DISTANCE: 10
+
+      # Permite lista blanca
+      ENABLE_WHITELIST: "FALSE"
+
+    volumes:
+      - ./data:/data
